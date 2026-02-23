@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<record id="payment_view_tree" model="ir.ui.view">
+    <field name="name">payment.view.tree</field>
+    <field name="model">property.payment</field>
+    <field name="arch" type="xml">
+        <tree string="">
+            <field name="contract_id"/>
+            <field name="amount"/>
+            <field name="payment_date"/>
+        </tree>
+    </field>
+</record>
+<!-- make form view for payment -->
+<record id="payment_view_form" model="ir.ui.view">
+    <field name="name">payment.view.form</field>
+    <field name="model">property.payment</field>
+    <field name="arch" type="xml">
+        <form string="">
+            <sheet>
+                <group>
+                   <field name="contract_id"/>
+                  <field name="amount"/>
+                <field name="payment_date"/> 
+                </group>
+            </sheet>
+        </form>
+    </field>
+</record>
+    <!-- payment action  -->
+    <record id="payment_action" model="ir.actions.act_window">
+        <field name="name">payment Action</field>
+        <field name="res_model">property.payment</field>
+     
+    </record>
+    <menuitem id="payment_menu" name="PayMent" parent="menu_contract" action="payment_action"/>
+
+</odoo>
+

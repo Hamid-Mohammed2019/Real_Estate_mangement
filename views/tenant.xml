@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- list_view -->
+  <record id="tenant_view_tree" model="ir.ui.view">
+    <field name="name">tenant.view.tree</field>
+    <field name="model">property.tenant</field>
+    <field name="arch" type="xml">
+        <tree string="">
+            <field name="name"/>
+            <field name="phone" />
+            <field name="email"/>
+                        <field name="contract_ids"/>
+
+        </tree>
+    </field>
+  </record>
+  <!-- make form view for teant -->
+  <record id="teant_view_form" model="ir.ui.view">
+    <field name="name">teanat.view.form</field>
+    <field name="model">property.tenant</field>
+    <field name="arch" type="xml">
+        <form string="">
+            <sheet>
+                <group>
+                       <field name="name"/>
+            <field name="phone" />
+            <field name="email"/>
+            <field name="contract_ids"/>
+                </group>
+            </sheet>
+        </form>
+    </field>
+  </record>
+    <record id="Tenant_action" model="ir.actions.act_window">
+        <field name="name">tenant action</field>
+        <field name="res_model">property.tenant</field>
+    </record>
+<menuitem
+    id="tenant_menu"
+    name="Tenant"
+    parent="menu_Tenant"
+    action="Tenant_action"
+    sequence="10"/>
+</odoo>
+
+
+
+
+

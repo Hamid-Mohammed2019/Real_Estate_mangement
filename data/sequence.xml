@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- sequense propert model -->
+    <record id="property_sequence" model="ir.sequence">
+        <field name="name">property seq</field>
+        <field name="code">property.seq</field>
+        <field name="prefix">PRT</field>
+        <field name="padding">5</field>
+    </record>
+ <!--  owner sequence -->
+ <record id="owner_sequence" model="ir.sequence">
+    <field name="name">owner seq</field>
+    <field name="code">owner.seq</field>
+    <field name="prefix">OWN</field>
+    <field name="padding">5</field>
+ </record>
+</odoo>
+

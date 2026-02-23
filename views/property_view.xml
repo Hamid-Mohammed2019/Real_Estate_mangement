@@ -1,0 +1,161 @@
+<odoo>
+    <record id="view_property_tree" model="ir.ui.view">
+        <field name="name">property.tree</field>
+        <field name="model">property</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <!-- <field name="contract_ids" /> -->
+
+                <field name="status"/>
+                <field name="price"/>
+                                        <field name="property_type"/>
+                                         <field name="description"/>
+                        <field name="image" widget="image" class="oe_avatar"/>
+
+
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_property_form" model="ir.ui.view">
+        <field name="name">property.form</field>
+        <field name="model">property</field>
+        <field name="arch" type="xml">
+            <form string="Property" class="property-form">
+                <header>
+                    <button string="New"
+            name="action_set_new"
+            type="object"
+            class="btn-secondary"
+            invisible="status in ('new','close')"
+            />
+
+    <button string="Available"
+            name="action_available"
+            type="object"
+            class="btn-info"
+                      invisible="status!='new'"
+/>
+           <button string="Rented"
+            name="action_rented"
+            type="object"
+            class="btn-warning"
+            invisible="status != 'available'"
+            />
+
+    <button string="Sold"
+            name="action_sold"
+            type="object"
+            class="btn-success"
+                        invisible="status != 'available'"
+
+            />
+
+                        <field name="status" widget="statusbar" />
+                </header>
+                <sheet>
+                <div class="oe_title">
+                <lable for="ref"/>
+                <h1>
+                <field name="ref" readonly="1"/>
+                </h1>
+                </div>
+                    <group class="row">
+                        <group class="col-md-8">
+                            <group>
+                                            <field name="name"   readonly="status == 'close'"/> 
+
+                                <field name="property_type"  readonly="status == 'close'"/>
+                                <!-- <field name="owner_id"/> -->
+                                <field name="postCode"  readonly="status == 'close'"/>
+                                <field name="Date_avilablty" readonly="status == 'close'"/>
+                                <field name="sealing_price" readonly="status == 'close'" />
+                                <field name="expted_price" readonly="status == 'close'"/>
+                                <field name="garden_area" readonly="status == 'close'"/>
+                                <field name="bedroom"  readonly="status == 'close'"/>
+
+                            </group>
+                        </group>
+                        <group class="col-md-4 property-card">
+                            <field name="image" widget="image" class="oe_avatar"  readonly="status == 'close'  " />
+                            <field name="price"  readonly="status == 'close' " />
+                            <field name="area"    readonly="status == 'close' "/>
+                            <field name="grach"     readonly="status == 'close' "/>
+                            <field name="garden"   readonly="status == 'close' "/>
+                            <field name="garden_orient"  readonly="status == 'close' "/>
+                        </group>
+                    </group>
+
+                    <group class="row">
+                        <group class="col-12 property-description">
+                            <field name="description"   readonly="status == 'close' "/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <!-- <page string="Contracts">
+                            <field name="contract_ids">
+                                <tree editable="bottom">
+                                    <field name="contract_number"/>
+                                    <field name="start_date"/>
+                                    <field name="end_date"/>
+                                    <field name="contract_type"/>
+                                    <field name="price"/>
+                                    <field name="state"/>
+                                </tree>
+                            </field>
+                        </page> -->
+                        <page string="Gallery">
+                            <group>
+                                <field name="image" widget="image"/>
+                            </group>
+                        </page>
+                        <page name="bedroom" string="bedroom">
+                         
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                <field name="message_follower_ids"/>
+                <field name="activity_ids" />
+                <field name="message_ids" />
+                
+                </div>
+            </form>
+        </field>
+    </record>
+    <record id="property_action" model="ir.actions.act_window">
+        <field name="name">property action</field>
+        <field name="res_model">property</field>
+        <field name="view_mode">tree,form</field>
+      
+    </record>
+    <!-- server action  property close -->
+    <record id="property_close_server_action" model="ir.actions.server">
+        <field name="name">close</field>
+        <field name="model_id" ref="model_property"/>
+        <field name="binding_model_id" ref="model_property"/>
+        <field name="state">code</field>
+        <field name="code">
+        action=records.action_close()
+        </field>
+    </record> 
+    <!-- automed action -->
+    <!-- <record id="check_sealing_date_cron" model="ir.cron">
+        <field name="name">Property:check sealing date</field>
+        <field name="model_id" ref="model_property"/>
+        <field name="interval_number">1</field>
+        <field name="interval_type">day</field>
+        <field name="numbercall">-1</field>
+        <field name="state">code</field>
+        <field name="code">model.check_expted_selaing_date()</field>
+    </record> -->
+    
+    <menuitem
+        id="menu_property_item"
+        name="Properties"
+        parent="menu_property"
+        action="property_action"
+        />
+</odoo>

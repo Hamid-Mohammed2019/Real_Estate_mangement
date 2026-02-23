@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<record id="property_heistery_tree_view" model="ir.ui.view">
+    <field name="name">property heistery</field>
+    <field name="model">property.heistery</field>
+    <field name="arch" type="xml">
+        <tree string=""  create="0" edit="0" delete="0">
+        <field name="user_id"/>
+            <field name="property_id"/>
+            <field name="old_status"/>
+            <field name="new_status"/>
+        </tree>
+    </field>
+</record>
+<record id="property_heistery__view_form" model="ir.ui.view">
+    <field name="name">property_heistery_.view.form</field>
+    <field name="model">property.heistery</field>
+    <field name="arch" type="xml">
+        <form string="" create="0" edit="0" delete="0">
+            <sheet>
+                <group>
+                      <field name="user_id"/>
+            <field name="property_id"/>
+            <field name="old_status"/>
+            <field name="new_status"/>
+                </group>
+            </sheet>
+        </form>
+    </field>
+</record>
+<record id="property_heistery" model="ir.actions.act_window">
+    <field name="name">property heistery action</field>
+    <field name="res_model">property.heistery</field>
+</record>
+ <menuitem
+    id="property_heistery_menu"
+    name="property heistery"
+    parent="menu_property"
+    action="property_heistery"
+    sequence="10"/>
+</odoo>
+

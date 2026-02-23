@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+        <menuitem id="menu_real_estate" name="Real Estate"  web_icon="Real_estate_mangement,static/description/icon.png" />
+     <menuitem id="menu_property" name="Properties" parent="menu_real_estate"  />
+    <menuitem id="menu_owner" name="Owner" parent="menu_real_estate" />
+        <menuitem id="menu_contract" name="contract" parent="menu_real_estate"  />
+        <menuitem id="menu_Tenant" name="Tenant" parent ="menu_real_estate"/>
+
+
+
+</odoo>
